@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="243" viewBox="715 -29 432 243" role="img" aria-labelledby="title desc">
+<title id="title">Mirhal</title><desc id="desc">Connecting rental companies with the road ahead.</desc>
+<defs><linearGradient id="bg"><stop stop-color="#101b2c"/><stop offset="1" stop-color="#143b4b"/></linearGradient></defs>
+<rect x="715" y="-29" width="432" height="243" fill="url(#bg)"/><rect y="35" width="4" height="124" rx="2" fill="#78d9ef"/>
+<text x="38" y="45" fill="#78d9ef" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="2">NOW / CAR RENTAL MARKETPLACE</text>
+<text x="36" y="108" fill="#f1f5fb" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1">Mirhal</text>
+<rect x="220" y="80" width="158" height="31" rx="15.5" fill="#efc479" fill-opacity=".12" stroke="#efc479" stroke-opacity=".4"/><circle cx="237" cy="95.5" r="3.5" fill="#efc479"/><text x="253" y="100" fill="#f3d398" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" letter-spacing="1">IN PROGRESS</text>
+<text x="39" y="148" fill="#a7b7ca" font-family="Segoe UI, Arial, sans-serif" font-size="16">Connecting rental companies with the road ahead.</text>
+<path d="M705 35v124" stroke="#f1f5fb" stroke-opacity=".07"/>
+<path d="M771 145h292" stroke="#78d9ef" stroke-opacity=".18" stroke-width="2"/>
+<path d="m789 104 13-30c3-7 8-11 16-11h122c8 0 14 3 19 10l21 31 26 6c8 2 14 9 14 18v7h-29m-44 0H844m-43 0h-18v-19c0-5 2-9 6-12z" fill="#112b39" stroke="#78d9ef" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="m810 101 11-23h44v23zm68 0V78h56l16 23z" fill="#78d9ef" fill-opacity=".12" stroke="#78d9ef" stroke-opacity=".55" stroke-width="1.5" stroke-linejoin="round"/>
+<g fill="#102330" stroke="#78d9ef" stroke-width="2.5"><circle cx="823" cy="134" r="20"/><circle cx="969" cy="134" r="20"/></g>
+<g fill="#78d9ef"><circle cx="823" cy="134" r="6"/><circle cx="969" cy="134" r="6"/></g>
+<path d="M794 116h13m184 0h15m-128-6h12" stroke="#78d9ef" stroke-width="2" stroke-linecap="round"/>
+<path d="M1042 99h23c12 0 17-10 17-20V60" stroke="#78d9ef" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 6" fill="none"/>
+<path d="M1082 35c-10 0-17 7-17 16 0 12 17 26 17 26s17-14 17-26c0-9-7-16-17-16z" fill="#143443" stroke="#78d9ef" stroke-width="2"/><circle cx="1082" cy="51" r="5" fill="#78d9ef"/>
+
+</svg>
