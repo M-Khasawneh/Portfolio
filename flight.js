@@ -16,8 +16,8 @@
   const videos = Object.fromEntries([...dialog.querySelectorAll("[data-video]")]
     .map((video) => [video.dataset.video, video]));
   const clocks = [...dialog.querySelectorAll("[data-clock]")];
-  const utc = new Intl.DateTimeFormat("en-US", {
-    timeZone: "UTC",
+  const jordanTime = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Amman",
     hour: "numeric",
     minute: "2-digit",
     second: "2-digit",
@@ -37,7 +37,7 @@
 
   function updateClocks() {
     const now = new Date();
-    clockLabel = utc.format(now);
+    clockLabel = jordanTime.format(now);
     for (const clock of clocks) {
       clock.dateTime = now.toISOString();
       if (!clock.hasAttribute("data-typing")) clock.textContent = clockLabel;

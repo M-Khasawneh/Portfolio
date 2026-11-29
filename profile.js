@@ -6,7 +6,7 @@ window.portfolioProfile = {
     "I’m a Computer Science graduate and full stack developer based in Amman, Jordan.",
     "I build responsive interfaces, model relational data, and implement authorization and workflows for web applications. My projects include procurement software built with ASP.NET Core MVC and a tourism booking platform with a React frontend.",
   ],
-  skills: ["C#", ".NET", "ASP.NET Core MVC", "EF Core", "React", "JavaScript", "HTML", "CSS", "SQL Server", "Git"],
+  skills: ["C#", ".NET", "ASP.NET Core MVC", "EF Core", "LINQ", "React", "JavaScript", "HTML", "CSS", "Bootstrap", "Tailwind CSS", "SQL Server", "Git"],
   experience: [
     {
       title: "Web Development Trainee",

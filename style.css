@@ -160,6 +160,10 @@ body[data-entered] :is(.hero-actions, .socials) { animation-delay: .3s; }
 .flight-typing-reserve { opacity: 0; }
 .flight-typing-text::after { content: ""; display: inline-block; width: .48em; height: 1em; margin-left: .12em; vertical-align: -.12em; background: #a1a1aa; }
 
+@media (max-width: 47.99rem), (max-aspect-ratio: 4 / 3) {
+  .flight-video { object-fit: contain; }
+  .flight-fallback { background-size: contain; }
+}
 @media (max-width: 55rem) {
   .project-grid, .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about { grid-template-columns: minmax(0, 1fr) minmax(0, 5fr); }

@@ -7,14 +7,17 @@
     [".NET", "dotnet.svg"],
     [".NET 10", "dotnet.svg"],
     ["ASP.NET Core MVC", "aspnet.svg"],
+    ["Bootstrap", "bootstrap.svg"],
     ["CSS", "css3.svg"],
     ["EF Core", "ef-core.svg"],
     ["Git", "git.svg"],
     ["HTML", "html5.svg"],
     ["Inertia.js", "inertia.svg"],
     ["JavaScript", "javascript.svg"],
+    ["LINQ", "dotnet.svg"],
     ["React", "react.svg"],
     ["SQL Server", "sql-server.svg"],
+    ["Tailwind CSS", "tailwindcss.svg"],
   ]);
 
   function element(tag, content = "", className = "") {
