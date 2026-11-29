@@ -4,9 +4,9 @@ window.portfolioProfile = {
   intro: "Building web applications with .NET and React, from sourcing and tenders to travel booking — Amman, Jordan.",
   bio: [
     "I’m a Computer Science graduate and full stack developer based in Amman, Jordan.",
-    "I build responsive interfaces, model relational data, and implement authorization and workflows for web applications. My projects include procurement software built with ASP.NET Core MVC and a tourism booking platform built with Laravel and React.",
+    "I build responsive interfaces, model relational data, and implement authorization and workflows for web applications. My projects include procurement software built with ASP.NET Core MVC and a tourism booking platform with a React frontend.",
   ],
-  skills: ["C#", ".NET", "ASP.NET Core MVC", "EF Core", "React", "JavaScript", "Laravel", "SQL Server", "MySQL", "Git"],
+  skills: ["C#", ".NET", "ASP.NET Core MVC", "EF Core", "React", "JavaScript", "HTML", "CSS", "SQL Server", "Git"],
   experience: [
     {
       title: "Web Development Trainee",
@@ -50,7 +50,7 @@ window.portfolioProfile = {
       ],
       image: "media/triplus.png",
       imageAlt: "Triplus tourism platform homepage",
-      tags: ["Laravel", "React", "Inertia.js", "MySQL"],
+      tags: ["React", "Inertia.js", "HTML", "CSS"],
       links: [
         { label: "Open Triplus GitHub repository", icon: "github", url: "https://github.com/M-Khasawneh/Graduation-Project" },
       ],
