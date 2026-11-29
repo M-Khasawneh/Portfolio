@@ -7,9 +7,9 @@
   <meta name="description" content="Mohammad Khasawneh, a Full Stack Developer in Amman, Jordan. Explore projects in procurement, tender management, and travel booking.">
   <title>Mohammad Khasawneh | Portfolio</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23151518'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23daceff' stroke-width='4'/%3E%3Cellipse cx='32' cy='32' rx='25' ry='6' transform='rotate(-19 32 32)' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="profile.js?v=2" defer></script>
-  <script src="app.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="profile.js?v=3" defer></script>
+  <script src="app.js?v=3" defer></script>
   <script src="flight.js?v=2" defer></script>
 </head>
 <body>
@@ -54,8 +54,10 @@
       <div>
         <h2 id="about-title">Hello, I’m Mohammad</h2>
         <div class="bio" data-bio></div>
-        <h3 class="eyebrow tech-heading">Technologies</h3>
-        <ul class="tags" data-skills></ul>
+        <section class="tech-panel" aria-labelledby="technologies-title">
+          <h3 id="technologies-title">Technologies</h3>
+          <div class="tech-groups" data-skill-groups></div>
+        </section>
         <dl class="facts">
           <div><dt>Education</dt><dd>Computer Science</dd></div>
           <div><dt>Based in</dt><dd>Amman, Jordan</dd></div>

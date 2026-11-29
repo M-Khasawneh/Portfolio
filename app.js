@@ -56,10 +56,10 @@
     return anchor;
   }
 
-  function tags(items) {
-    const list = element("ul", "", "tags");
+  function technologyList(items, className) {
+    const list = element("ul", "", className);
     for (const item of items) {
-      const badge = element("li", item);
+      const entry = element("li", item);
       const mark = technologyMarks.get(item);
       if (mark) {
         const image = element("img", "", "technology-mark");
@@ -67,9 +67,9 @@
         image.alt = "";
         image.width = image.height = 18;
         image.loading = "lazy";
-        badge.prepend(image);
+        entry.prepend(image);
       }
-      list.append(badge);
+      list.append(entry);
     }
     return list;
   }
@@ -79,7 +79,12 @@
   }
   $("[data-year]").textContent = new Date().getFullYear();
   $("[data-bio]").append(...profile.bio.map((paragraph) => element("p", paragraph)));
-  $("[data-skills]").replaceWith(tags(profile.skills));
+  const skillGroups = $("[data-skill-groups]");
+  for (const { title, items } of profile.skillGroups) {
+    const group = element("div", "", "tech-group");
+    group.append(element("h4", title), technologyList(items, "tech-list"));
+    skillGroups.append(group);
+  }
   $("[data-socials]").append(...["github", "linkedin", "mail"].map((name) =>
     iconLink(profile.contact.find((contact) => contact.icon === name))));
   if (profile.resume) $("[data-socials]").append(iconLink(profile.resume));
@@ -118,7 +123,7 @@
       element("h3", project.title),
       element("p", project.description, "project-description"),
       element("p", "Technologies used", "eyebrow project-tech-title"),
-      tags(project.tags),
+      technologyList(project.tags, "tags"),
       element("p", "Details", "eyebrow project-tech-title"),
       details,
     );
