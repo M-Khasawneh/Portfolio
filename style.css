@@ -164,6 +164,17 @@ body[data-entered] :is(.hero-actions, .socials) { animation-delay: .3s; }
   .flight-video { object-fit: contain; }
   .flight-fallback { background-size: contain; }
 }
+@media (max-width: 47.99rem) and (orientation: portrait) {
+  .flight-video, .flight-fallback {
+    inset: 50% auto auto 50%;
+    width: min(170%, 177.78vh);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    translate: -50% -50%;
+    mask-image: linear-gradient(transparent, #000 12% 88%, transparent);
+  }
+  .flight-fallback { background-size: cover; }
+}
 @media (max-width: 55rem) {
   .project-grid, .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about { grid-template-columns: minmax(0, 1fr) minmax(0, 5fr); }
@@ -173,7 +184,7 @@ body[data-entered] :is(.hero-actions, .socials) { animation-delay: .3s; }
   .main-nav { gap: .46rem; padding-inline: .38rem; }
   .main-nav ul { display: none; }
   .section { padding-top: 5.3rem; padding-bottom: 5.3rem; }
-  .about { grid-template-columns: 1fr; gap: .25rem; }
+  .about { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
   .section-rail { padding-top: 0; }
   .section-rail::after { display: none; }
   .tab-wrap, .project-grid, .contact-grid { margin-top: 2.5rem; }
@@ -187,6 +198,9 @@ body[data-entered] :is(.hero-actions, .socials) { animation-delay: .3s; }
   .timeline-item { padding: 1.25rem; }
   .timeline-item::before { left: -1.56rem; }
   .hero { padding-bottom: 3.5rem; }
+}
+@media (max-width: 23rem) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
