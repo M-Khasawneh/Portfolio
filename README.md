@@ -2,7 +2,7 @@
 
 Full-stack developer based in Amman, Jordan. I build web applications with .NET and React. This portfolio brings together selected projects, technical skills, training, and education.
 
-[Résumé (PDF)](media/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/mohammad-khasawneh/)
+[Resume (PDF)](media/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/mohammad-khasawneh/)
 
 ## Selected projects
 
@@ -38,7 +38,7 @@ On Windows, use `py -m http.server 8000 --bind 127.0.0.1`. Open the [local previ
 | [`profile.js`](profile.js) | Profile, skills, experience, project details, and contact links. |
 | [`app.js`](app.js) | Renders portfolio content and handles the Work and Education tabs. |
 | [`flight.js`](flight.js) | Intro playback, audio controls, and the Jordan-time clock. |
-| [`media/`](media) and [`fonts/`](fonts) | Project visuals, résumé, intro media, and local fonts. |
+| [`media/`](media) and [`fonts/`](fonts) | Project visuals, resume, intro media, and local fonts. |
 
 ## Asset credits
 
