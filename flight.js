@@ -33,6 +33,8 @@
   let typingGain;
   let typingSample;
   let clockLabel;
+  let idleSourceController;
+  let idleObjectUrl;
   let unbindScene = () => {};
 
   function updateClocks() {
@@ -172,6 +174,19 @@
     }
   }
 
+  function loadSeekableIdle() {
+    if (location.protocol === "file:") return;
+    idleSourceController = new AbortController();
+    const { signal } = idleSourceController;
+    // A complete local copy can seek even when the host ignores byte-range requests.
+    fetch(videos.idle.src, { signal })
+      .then((response) => response.ok ? response.blob() : null)
+      .then((clip) => {
+        if (clip && !signal.aborted) idleObjectUrl = URL.createObjectURL(clip);
+      })
+      .catch(() => {});
+  }
+
   function continueIdle(first) {
     const cuts = [[71.2, 7.7], [73, 12.8], [73.3, 40.5]];
     const fadeMs = 1200;
@@ -188,6 +203,7 @@
       if (disposed || switching || retryTimer || !Number.isFinite(active.duration)) return;
       const [outPoint, inPoint] = cuts[cutIndex];
       if (active.currentTime < outPoint - 6 && !active.ended) return;
+      if (idleObjectUrl && standby.src !== idleObjectUrl) standby.src = idleObjectUrl;
       if (standby.preload === "none") standby.preload = "auto";
       if (active.currentTime < outPoint && !active.ended) return;
 
@@ -245,6 +261,8 @@
     window.removeEventListener("resize", drawStars);
     sound.pause();
     selectVideo(null);
+    idleSourceController?.abort();
+    if (idleObjectUrl) URL.revokeObjectURL(idleObjectUrl);
     document.body.dataset.entered = "";
     dialog.close();
     document.querySelector("#hero").focus({ preventScroll: true });
@@ -306,6 +324,7 @@
     mission.hidden = true;
     screen.hidden = false;
     sound.volume = .55;
+    loadSeekableIdle();
     enableTypingAudio();
     sound.play().catch(() => {});
     playPhase("pan");
