@@ -1,44 +1,45 @@
-# Mohammad Khasawneh | Portfolio
+# Mohammad Khasawneh | Developer Portfolio
 
-I’m Mohammad Khasawneh, a full-stack developer based in Amman, Jordan. This portfolio brings together my work with .NET and React, my experience, and my résumé.
+Full-stack developer based in Amman, Jordan. I build web applications with .NET and React. This portfolio brings together selected projects, technical skills, training, and education.
 
-**[Open the live portfolio](https://m-khasawneh.github.io/Portfolio/)** · [Browse projects](https://m-khasawneh.github.io/Portfolio/#projects) · [View résumé](https://m-khasawneh.github.io/Portfolio/media/resume.pdf)
+[Résumé (PDF)](media/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/mohammad-khasawneh/)
 
-## Explore the site
+## Selected projects
 
-- **Mission Control** opens the interactive, space-themed intro. Select **Engage Blackhole Run** to start or **Skip intro** to go straight to the site.
-- **About** and **Experience** cover my technical skills, training, and education.
-- **Projects** showcases my work in procurement, travel booking, and car rentals.
-
-## Featured projects
-
-| Project | Description | Links |
+| Project | Scope | Technologies |
 | --- | --- | --- |
-| STMS | ASP.NET Core MVC procurement and tender management platform, from purchase approvals to award decisions. | [Source](https://github.com/M-Khasawneh/STMS) · [Live demo](https://stms-khasawneh.runasp.net/) |
-| Triplus | Laravel and React tourism booking platform for discovering destinations, browsing packages, and managing reservations. | [Source](https://github.com/M-Khasawneh/Graduation-Project) |
-| Mirhal (مرحال) | Car rental marketplace in development for comparing vehicles, prices, and availability. | [Project showcase](https://m-khasawneh.github.io/Portfolio/#projects) |
+| [STMS](https://github.com/M-Khasawneh/STMS) | Procurement and tender management platform covering purchase approvals, supplier bidding, bid evaluation, and award decisions. | C#, ASP.NET Core MVC, EF Core, SQL Server |
+| [Triplus](https://github.com/M-Khasawneh/Graduation-Project) | Tourism booking platform for browsing travel packages and managing reservations, with dashboards for tourism companies and administrators. | Laravel, PHP, MySQL, React, Inertia.js, HTML, CSS |
+| **Mirhal (مرحال)** · In development | Car rental marketplace for comparing vehicles and prices, with customer reservations and rental company dashboards planned. | .NET 10, ASP.NET Core MVC, EF Core, SQL Server |
+
+## Portfolio features
+
+- Interactive Mission Control intro with an Amman clock, audio controls, and a skip option.
+- Responsive layouts for the skills, experience, and project sections.
+- Reduced-motion support for the intro and page transitions.
 
 ## Run locally
 
-The site uses HTML, CSS, and vanilla JavaScript and is hosted on GitHub Pages. To preview it locally, serve the repository root with Python 3.
+The portfolio uses HTML, CSS, and vanilla JavaScript. With Git and Python 3 installed, start a local server from the repository root.
 
 ```sh
 git clone https://github.com/M-Khasawneh/Portfolio.git
 cd Portfolio
-python -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [the local preview](http://localhost:8000/) or jump directly to the [projects section](http://localhost:8000/#projects).
+On Windows, use `py -m http.server 8000 --bind 127.0.0.1`. Open the [local preview](http://127.0.0.1:8000/).
 
-## Source files
+## Repository structure
 
-| File | Purpose |
+| Path | Purpose |
 | --- | --- |
-| [`profile.js`](profile.js) | Profile, skills, experience, project entries, and contact links. |
-| [`index.html`](index.html) and [`style.css`](style.css) | Page structure and styling. |
-| [`app.js`](app.js) | Renders the profile content and handles the Work and Education tabs. |
-| [`flight.js`](flight.js) | Mission Control controls, intro animation, and audio. |
+| [`index.html`](index.html) and [`style.css`](style.css) | Page structure, layout, and animations. |
+| [`profile.js`](profile.js) | Profile, skills, experience, project details, and contact links. |
+| [`app.js`](app.js) | Renders portfolio content and handles the Work and Education tabs. |
+| [`flight.js`](flight.js) | Intro playback, audio controls, and the Jordan-time clock. |
+| [`media/`](media) and [`fonts/`](fonts) | Project visuals, résumé, intro media, and local fonts. |
 
-## Credits
+## Asset credits
 
-The intro media comes from [Hien Dao’s portfolio](https://hiendao.dev/) and is used with permission. Font and technology logo licenses are included in [`fonts`](fonts) and [`media/tech`](media/tech).
+Intro media by Hien Dao, used with permission. Font and technology icon license notices are included in [`fonts/`](fonts) and [`media/tech/`](media/tech).
