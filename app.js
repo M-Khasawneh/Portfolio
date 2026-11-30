@@ -87,7 +87,12 @@
   }
   $("[data-socials]").append(...["github", "linkedin", "mail"].map((name) =>
     iconLink(profile.contact.find((contact) => contact.icon === name))));
-  if (profile.resume) $("[data-socials]").append(iconLink(profile.resume));
+  if (profile.resume) {
+    const cv = link(profile.resume);
+    cv.className = "pill cv-link";
+    cv.append(icon(profile.resume.icon), profile.resume.label);
+    $(".hero-actions .pill-light").after(cv);
+  }
 
   for (const item of profile.contact) {
     const anchor = link(item);
@@ -171,7 +176,7 @@
   }
 
   const nav = [...document.querySelectorAll(".main-nav li a")];
-  const sections = [...document.querySelectorAll("main section")];
+  const sections = [...document.querySelectorAll("main > section[id]")];
   let navFrame;
   function updateNavigation() {
     cancelAnimationFrame(navFrame);

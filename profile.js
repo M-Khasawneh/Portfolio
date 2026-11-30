@@ -79,5 +79,5 @@ window.portfolioProfile = {
     { label: "Email", value: "m.khasawneh.a@gmail.com", icon: "mail", url: "mailto:m.khasawneh.a@gmail.com" },
     { label: "GitHub", value: "M-Khasawneh", icon: "github", url: "https://github.com/M-Khasawneh" },
   ],
-  resume: { label: "Résumé", icon: "file", url: "media/resume.pdf" },
+  resume: { label: "View CV", icon: "file", url: "media/resume.pdf" },
 };
