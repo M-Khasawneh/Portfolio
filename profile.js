@@ -76,7 +76,7 @@ window.portfolioProfile = {
   ],
   contact: [
     { label: "LinkedIn", value: "Mohammad Khasawneh", icon: "linkedin", url: "https://www.linkedin.com/in/mohammad-khasawneh/" },
-    { label: "Email", value: "m.khasaswneh.a@gmail.com", icon: "mail", url: "mailto:m.khasaswneh.a@gmail.com" },
+    { label: "Email", value: "m.khasawneh.a@gmail.com", icon: "mail", url: "mailto:m.khasawneh.a@gmail.com" },
     { label: "GitHub", value: "M-Khasawneh", icon: "github", url: "https://github.com/M-Khasawneh" },
   ],
   resume: { label: "Résumé", icon: "file", url: "media/resume.pdf" },
