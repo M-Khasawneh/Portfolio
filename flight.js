@@ -179,7 +179,7 @@
     idleSourceController = new AbortController();
     const { signal } = idleSourceController;
     // A complete local copy can seek even when the host ignores byte-range requests.
-    fetch(videos.idle.src, { signal })
+    fetch(videos.idle.src, { signal, priority: "low" })
       .then((response) => response.ok ? response.blob() : null)
       .then((clip) => {
         if (clip && !signal.aborted) idleObjectUrl = URL.createObjectURL(clip);
@@ -300,13 +300,17 @@
       video.removeEventListener("ended", advance);
       video.removeEventListener("error", fallback);
     };
-    sceneTimer = setTimeout(fallback, 4600);
+    sceneTimer = setTimeout(next === "idle" ? () => {
+      // Keep the pending video alive so it can replace the still when ready.
+      dialog.dataset.fallback = "";
+    } : fallback, 4600);
     video.play().then(() => {
       if (ticket !== sequence || failed) return;
       clearTimeout(sceneTimer);
       delete dialog.dataset.fallback;
       selectVideo(video);
       if (next === "idle") {
+        loadSeekableIdle();
         unbindScene();
         unbindScene = continueIdle(video);
       } else {
@@ -324,7 +328,6 @@
     mission.hidden = true;
     screen.hidden = false;
     sound.volume = .55;
-    loadSeekableIdle();
     enableTypingAudio();
     sound.play().catch(() => {});
     playPhase("pan");
@@ -364,6 +367,7 @@
 
   if (!location.hash && typeof dialog.showModal === "function") {
     dialog.showModal();
+    if (!motion.matches) videos.pan.preload = "auto";
     updateClocks();
     drawStars();
     clockTimer = setInterval(updateClocks, 1000);

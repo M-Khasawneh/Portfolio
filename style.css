@@ -60,9 +60,15 @@ h1, h2, h3 { font: 600 1rem/1.03 var(--display); }
 .hero-actions { margin-top: 2.5rem; }
 .hero-actions .pill { min-height: 2.75rem; }
 .socials { margin-top: 2rem; }
+body[data-entered] { --intro-title-duration: 3s; }
+body[data-entered] .site-header { animation: nav-in .35s ease-out var(--intro-title-duration) both; }
 body[data-entered] .hero { overflow-x: clip; }
-body[data-entered] .hero > :not(h1) { animation: hero-content-in 3s ease-out both; }
-body[data-entered] .hero h1 { animation: hero-name-in 3s ease-out both; }
+body[data-entered] .hero > :not(h1) { animation: hero-content-in var(--intro-title-duration) ease-out both; }
+body[data-entered] .hero h1 { animation: hero-name-in var(--intro-title-duration) ease-out both; }
+@keyframes nav-in {
+  from { visibility: hidden; opacity: 0; }
+  to { visibility: visible; opacity: 1; }
+}
 @keyframes hero-content-in {
   0%, 75% { opacity: 0; }
   to { opacity: 1; }
@@ -161,7 +167,8 @@ body[data-entered] .hero h1 { animation: hero-name-in 3s ease-out both; }
 .flight-video[data-playing] { opacity: 1; }
 .flight-video[data-idle-blend] { z-index: 1; transition: opacity var(--idle-fade-duration) linear; }
 .flight-surface, .flight-hud, .flight-prompt { z-index: 2; }
-.flight-fallback { background: #060715 url("media/orbit.png") center / cover no-repeat; opacity: 0; }
+.flight-fallback { background: #060715 url("media/orbit-poster.webp") center / cover no-repeat; opacity: 0; }
+.flight[data-fallback] .flight-video { opacity: 0; }
 .flight[data-fallback] .flight-fallback { opacity: 1; }
 .flight[data-phase="enter"][data-fallback] .flight-fallback { animation: fallback-enter 1.15s cubic-bezier(.55,.2,.8,.65) both; }
 @keyframes fallback-enter { to { transform: scale(4); opacity: 0; } }
@@ -229,5 +236,6 @@ body[data-entered] .hero h1 { animation: hero-name-in 3s ease-out both; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  body[data-entered] { --intro-title-duration: 0s; }
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
