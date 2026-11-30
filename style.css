@@ -60,8 +60,8 @@ h1, h2, h3 { font: 600 1rem/1.03 var(--display); }
 .hero-actions { margin-top: 2.5rem; }
 .hero-actions .pill { min-height: 2.75rem; }
 .socials { margin-top: 2rem; }
-body[data-entered] { --intro-title-duration: 3s; }
-body[data-entered] .site-header { animation: nav-in .35s ease-out var(--intro-title-duration) both; }
+body[data-entered] { --intro-title-duration: 2.2s; }
+body[data-entered] .site-header { animation: nav-in .18s ease-out var(--intro-title-duration) both; }
 body[data-entered] .hero { overflow-x: clip; }
 body[data-entered] .hero > :not(h1) { animation: hero-content-in var(--intro-title-duration) ease-out both; }
 body[data-entered] .hero h1 { animation: hero-name-in var(--intro-title-duration) ease-out both; }
