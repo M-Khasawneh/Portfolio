@@ -166,9 +166,74 @@
 
   function selectVideo(selected) {
     for (const video of Object.values(videos)) {
+      video.removeAttribute("data-idle-blend");
       video.toggleAttribute("data-playing", video === selected);
       if (video !== selected) video.pause();
     }
+  }
+
+  function continueIdle(first) {
+    const cuts = [[71.2, 7.7], [73, 12.8], [73.3, 40.5]];
+    const fadeMs = 1200;
+    const layers = [first, videos["idle-buffer"]];
+    let [active, standby] = layers;
+    let cutIndex = 0;
+    let switching = false;
+    let disposed = false;
+    let settleTimer;
+    let retryTimer;
+    screen.style.setProperty("--idle-fade-duration", `${fadeMs}ms`);
+
+    function advance() {
+      if (disposed || switching || retryTimer || !Number.isFinite(active.duration)) return;
+      const [outPoint, inPoint] = cuts[cutIndex];
+      if (active.currentTime < outPoint - 6 && !active.ended) return;
+      if (standby.preload === "none") standby.preload = "auto";
+      if (active.currentTime < outPoint && !active.ended) return;
+
+      switching = true;
+      const outgoing = active;
+      const incoming = standby;
+      incoming.currentTime = inPoint;
+      incoming.play().then(() => {
+        if (disposed) {
+          incoming.pause();
+          return;
+        }
+        incoming.setAttribute("data-idle-blend", "");
+        incoming.setAttribute("data-playing", "");
+        settleTimer = setTimeout(() => {
+          outgoing.removeAttribute("data-playing");
+          outgoing.pause();
+          incoming.removeAttribute("data-idle-blend");
+          [active, standby] = [incoming, outgoing];
+          cutIndex = (cutIndex + 1) % cuts.length;
+          switching = false;
+        }, fadeMs + 50);
+      }, () => {
+        switching = false;
+        if (!disposed) {
+          retryTimer = setTimeout(() => {
+            retryTimer = undefined;
+            advance();
+          }, 750);
+        }
+      });
+    }
+
+    for (const video of layers) {
+      video.addEventListener("timeupdate", advance);
+      video.addEventListener("ended", advance);
+    }
+    return () => {
+      disposed = true;
+      clearTimeout(settleTimer);
+      clearTimeout(retryTimer);
+      for (const video of layers) {
+        video.removeEventListener("timeupdate", advance);
+        video.removeEventListener("ended", advance);
+      }
+    };
   }
 
   function finish() {
@@ -223,7 +288,10 @@
       clearTimeout(sceneTimer);
       delete dialog.dataset.fallback;
       selectVideo(video);
-      if (next !== "idle") {
+      if (next === "idle") {
+        unbindScene();
+        unbindScene = continueIdle(video);
+      } else {
         const maximum = Number.isFinite(video.duration) ? Math.min(18, video.duration + 2.5) : 15;
         sceneTimer = setTimeout(advance, maximum * 1000);
       }
