@@ -287,9 +287,12 @@
     phase = next;
     dialog.dataset.phase = phase;
     const isOrbit = next === "pan";
-    if (!isOrbit) stopTyping();
     const ticket = ++sequence;
     const video = isOrbit ? videos.orbit : videos.enter;
+    if (!isOrbit) {
+      stopTyping();
+      video.playbackRate = .88;
+    }
     let failed = false;
     const advance = () => {
       if (ticket === sequence) finish();
@@ -301,7 +304,7 @@
       selectVideo(null);
       dialog.dataset.fallback = "";
       if (isOrbit) showAnnotations();
-      else sceneTimer = setTimeout(advance, 1150);
+      else sceneTimer = setTimeout(advance, 1300);
     };
     if (!isOrbit) video.addEventListener("ended", advance);
     video.addEventListener("error", fallback);
@@ -323,7 +326,7 @@
         unbindScene();
         unbindScene = continueOrbit(video);
       } else {
-        const maximum = Number.isFinite(video.duration) ? Math.min(18, video.duration + 2.5) : 15;
+        const maximum = Number.isFinite(video.duration) ? Math.min(18, video.duration / video.playbackRate + 2.5) : 15;
         sceneTimer = setTimeout(advance, maximum * 1000);
       }
     }, fallback);

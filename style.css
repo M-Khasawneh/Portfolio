@@ -60,7 +60,7 @@ h1, h2, h3 { font: 600 1rem/1.03 var(--display); }
 .hero-actions { margin-top: 2.5rem; }
 .hero-actions .pill { min-height: 2.75rem; }
 .socials { margin-top: 2rem; }
-body[data-entered] { --intro-title-duration: 2.2s; }
+body[data-entered] { --intro-title-duration: 2.8s; }
 body[data-entered] .site-header { --intro-content-offset: -.35rem; }
 body[data-entered] .hero { overflow-x: clip; }
 body[data-entered] :is(.site-header, .hero > :not(h1)) { animation: hero-content-in var(--intro-title-duration) ease-out both; }
@@ -166,7 +166,7 @@ body[data-entered] .hero h1 { animation: hero-name-in var(--intro-title-duration
 .flight-fallback { background: #060715 url("media/orbit-poster.webp") center / cover no-repeat; opacity: 0; }
 .flight[data-fallback] .flight-video { opacity: 0; }
 .flight[data-fallback] .flight-fallback { opacity: 1; }
-.flight[data-phase="enter"][data-fallback] .flight-fallback { animation: fallback-enter 1.15s cubic-bezier(.55,.2,.8,.65) both; }
+.flight[data-phase="enter"][data-fallback] .flight-fallback { animation: fallback-enter 1.3s cubic-bezier(.55,.2,.8,.65) both; }
 @keyframes fallback-enter { to { transform: scale(4); opacity: 0; } }
 .flight-surface { border: 0; background: transparent; }
 .flight-surface:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
