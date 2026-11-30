@@ -33,8 +33,8 @@
   let typingGain;
   let typingSample;
   let clockLabel;
-  let idleSourceController;
-  let idleObjectUrl;
+  let orbitSourceController;
+  let orbitObjectUrl;
   let unbindScene = () => {};
 
   function updateClocks() {
@@ -174,23 +174,32 @@
     }
   }
 
-  function loadSeekableIdle() {
+  function loadSeekableOrbit() {
     if (location.protocol === "file:") return;
-    idleSourceController = new AbortController();
-    const { signal } = idleSourceController;
+    orbitSourceController = new AbortController();
+    const { signal } = orbitSourceController;
     // A complete local copy can seek even when the host ignores byte-range requests.
-    fetch(videos.idle.src, { signal, priority: "low" })
+    fetch(videos.orbit.src, { signal, priority: "low" })
       .then((response) => response.ok ? response.blob() : null)
       .then((clip) => {
-        if (clip && !signal.aborted) idleObjectUrl = URL.createObjectURL(clip);
+        if (clip && !signal.aborted) orbitObjectUrl = URL.createObjectURL(clip);
       })
       .catch(() => {});
   }
 
-  function continueIdle(first) {
-    const cuts = [[71.2, 7.7], [73, 12.8], [73.3, 40.5]];
+  function showAnnotations() {
+    if (phase !== "pan") return;
+    phase = "idle";
+    dialog.dataset.phase = phase;
+    typeAnnotations();
+  }
+
+  function continueOrbit(first) {
+    // The opening blend ends at 5.2 seconds in this clip.
+    const annotationTime = 5.3;
+    const cuts = [[75.6, 12.1], [77.4, 17.2], [77.7, 44.9]];
     const fadeMs = 1200;
-    const layers = [first, videos["idle-buffer"]];
+    const layers = [first, videos["orbit-buffer"]];
     let [active, standby] = layers;
     let cutIndex = 0;
     let switching = false;
@@ -201,9 +210,10 @@
 
     function advance() {
       if (disposed || switching || retryTimer || !Number.isFinite(active.duration)) return;
+      if (phase === "pan" && active.currentTime >= annotationTime) showAnnotations();
       const [outPoint, inPoint] = cuts[cutIndex];
       if (active.currentTime < outPoint - 6 && !active.ended) return;
-      if (idleObjectUrl && standby.src !== idleObjectUrl) standby.src = idleObjectUrl;
+      if (orbitObjectUrl && standby.src !== orbitObjectUrl) standby.src = orbitObjectUrl;
       if (standby.preload === "none") standby.preload = "auto";
       if (active.currentTime < outPoint && !active.ended) return;
 
@@ -261,8 +271,8 @@
     window.removeEventListener("resize", drawStars);
     sound.pause();
     selectVideo(null);
-    idleSourceController?.abort();
-    if (idleObjectUrl) URL.revokeObjectURL(idleObjectUrl);
+    orbitSourceController?.abort();
+    if (orbitObjectUrl) URL.revokeObjectURL(orbitObjectUrl);
     document.body.dataset.entered = "";
     dialog.close();
     document.querySelector("#hero").focus({ preventScroll: true });
@@ -276,15 +286,13 @@
     clearScene();
     phase = next;
     dialog.dataset.phase = phase;
-    if (next === "idle") typeAnnotations();
-    if (next === "enter") stopTyping();
+    const isOrbit = next === "pan";
+    if (!isOrbit) stopTyping();
     const ticket = ++sequence;
-    const video = videos[next];
+    const video = isOrbit ? videos.orbit : videos.enter;
     let failed = false;
     const advance = () => {
-      if (ticket !== sequence) return;
-      if (next === "pan") playPhase("idle");
-      if (next === "enter") finish();
+      if (ticket === sequence) finish();
     };
     const fallback = () => {
       if (ticket !== sequence || failed) return;
@@ -292,15 +300,16 @@
       clearScene();
       selectVideo(null);
       dialog.dataset.fallback = "";
-      if (next !== "idle") sceneTimer = setTimeout(advance, next === "pan" ? 800 : 1150);
+      if (isOrbit) showAnnotations();
+      else sceneTimer = setTimeout(advance, 1150);
     };
-    video.addEventListener("ended", advance);
+    if (!isOrbit) video.addEventListener("ended", advance);
     video.addEventListener("error", fallback);
     unbindScene = () => {
       video.removeEventListener("ended", advance);
       video.removeEventListener("error", fallback);
     };
-    sceneTimer = setTimeout(next === "idle" ? () => {
+    sceneTimer = setTimeout(isOrbit ? () => {
       // Keep the pending video alive so it can replace the still when ready.
       dialog.dataset.fallback = "";
     } : fallback, 4600);
@@ -309,10 +318,10 @@
       clearTimeout(sceneTimer);
       delete dialog.dataset.fallback;
       selectVideo(video);
-      if (next === "idle") {
-        loadSeekableIdle();
+      if (isOrbit) {
+        loadSeekableOrbit();
         unbindScene();
-        unbindScene = continueIdle(video);
+        unbindScene = continueOrbit(video);
       } else {
         const maximum = Number.isFinite(video.duration) ? Math.min(18, video.duration + 2.5) : 15;
         sceneTimer = setTimeout(advance, maximum * 1000);
@@ -367,7 +376,7 @@
 
   if (!location.hash && typeof dialog.showModal === "function") {
     dialog.showModal();
-    if (!motion.matches) videos.pan.preload = "auto";
+    if (!motion.matches) videos.orbit.preload = "auto";
     updateClocks();
     drawStars();
     clockTimer = setInterval(updateClocks, 1000);

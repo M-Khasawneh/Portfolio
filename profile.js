@@ -54,7 +54,7 @@ window.portfolioProfile = {
       ],
       image: "media/triplus.png",
       imageAlt: "Triplus tourism platform homepage",
-      tags: ["React", "Inertia.js", "HTML", "CSS"],
+      tags: ["React", "Inertia.js", "HTML", "CSS", "Laravel", "PHP", "MySQL"],
       links: [
         { label: "Open Triplus GitHub repository", icon: "github", url: "https://github.com/M-Khasawneh/Graduation-Project" },
       ],
